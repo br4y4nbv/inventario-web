@@ -1,0 +1,70 @@
+<a routerLink="/productos" class="back">← Volver a productos</a>
+
+@if (loadError(); as msg) {
+  <p class="error" role="alert">{{ msg }}</p>
+} @else if (!ready()) {
+  <p>Cargando producto...</p>
+} @else {
+  <h1>{{ isEdit ? 'Editar producto' : 'Nuevo producto' }}</h1>
+
+  <form [formGroup]="form" (ngSubmit)="submit()">
+    <label>
+      SKU
+      <input type="text" formControlName="sku" autocomplete="off" />
+    </label>
+    @if (isEdit) {
+      <small class="hint">El SKU no se puede modificar.</small>
+    }
+    @if (fieldError('sku'); as e) {
+      <small class="error">{{ e }}</small>
+    }
+
+    <label>
+      Nombre
+      <input type="text" formControlName="nombre" autocomplete="off" />
+    </label>
+    @if (fieldError('nombre'); as e) {
+      <small class="error">{{ e }}</small>
+    }
+
+    <label>
+      Precio
+      <input type="number" min="0" step="any" formControlName="precio" />
+    </label>
+    @if (fieldError('precio'); as e) {
+      <small class="error">{{ e }}</small>
+    }
+
+    <label>
+      Stock mínimo
+      <input type="number" min="0" step="1" formControlName="stockMinimo" />
+    </label>
+    <small class="hint">Cuando el stock llegue a este valor, el producto se marca como "stock bajo".</small>
+    @if (fieldError('stockMinimo'); as e) {
+      <small class="error">{{ e }}</small>
+    }
+
+    @if (errors().length) {
+      <ul class="error" role="alert">
+        @for (e of errors(); track $index) {
+          <li>{{ e }}</li>
+        }
+      </ul>
+    }
+
+    @if (saved(); as s) {
+      <p class="ok" role="status">
+        @if (isEdit) {
+          Cambios guardados.
+        } @else {
+          Producto creado: {{ s.sku }} · {{ s.nombre }}. Empieza con stock 0.
+          <a [routerLink]="['/productos', s.id, 'movimientos']">Registrar una entrada</a>
+        }
+      </p>
+    }
+
+    <button type="submit" [disabled]="saving()">
+      {{ saving() ? 'Guardando...' : isEdit ? 'Guardar cambios' : 'Crear producto' }}
+    </button>
+  </form>
+}

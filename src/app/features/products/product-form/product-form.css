@@ -1,0 +1,11 @@
+:host { display: block; max-width: 520px; margin: 0 auto; padding: 1rem; font-family: sans-serif; }
+.back { display: inline-block; margin-bottom: 1rem; }
+form { display: flex; flex-direction: column; gap: 0.6rem; }
+label { display: flex; flex-direction: column; gap: 0.25rem; }
+input { padding: 0.5rem; }
+input:disabled { background: #f0f0f0; color: #555; }
+button { padding: 0.6rem; cursor: pointer; }
+.hint { color: #666; }
+.error { color: #b00020; }
+ul.error { margin: 0; padding-left: 1.2rem; }
+.ok { color: #1b7f3b; }

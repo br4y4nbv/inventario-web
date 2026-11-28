@@ -35,3 +35,12 @@ export interface ProductFilters {
   page: number;
   size: number;
 }
+
+export interface ProductoCreate {
+  sku: string;
+  nombre: string;
+  precio: number;
+  stockMinimo: number;
+}
+
+export type ProductoUpdate = Omit<ProductoCreate, 'sku'>;

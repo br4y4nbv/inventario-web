@@ -3,7 +3,7 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { Component, OnInit, inject, input, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
 import { Subscription } from 'rxjs';
-import { Page, SortDir } from '../../products/products/product.models';
+import { Page, SortDir } from '../../products/product.models';
 import { MovementFilters, MovementSortField, Movimiento, ProblemDetail, TipoMovimiento } from '../movement.models';
 import { MovementService } from '../movement.service';
 

@@ -1,7 +1,7 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
-import { Page, ProductFilters, Producto } from './product.models';
+import { Page, ProductFilters, Producto, ProductoCreate, ProductoUpdate } from './product.models';
 
 @Injectable({ providedIn: 'root' })
 export class ProductService {
@@ -24,5 +24,17 @@ export class ProductService {
     if (f.sort) params = params.set('sort', f.sort).set('dir', f.dir);
 
     return this.http.get<Page<Producto>>('/api/productos', { params });
+  }
+
+  create(body: ProductoCreate): Observable<Producto> {
+    return this.http.post<Producto>('/api/productos', body);
+  }
+
+  update(id: number, body: ProductoUpdate): Observable<Producto> {
+    return this.http.put<Producto>(`/api/productos/${id}`, body);
+  }
+
+  deactivate(id: number): Observable<void> {
+    return this.http.delete<void>(`/api/productos/${id}`);
   }
 }

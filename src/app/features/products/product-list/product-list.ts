@@ -1,12 +1,12 @@
 import { CurrencyPipe } from '@angular/common';
 import { HttpErrorResponse } from '@angular/common/http';
-import { Component, OnInit, inject, signal } from '@angular/core';
+import { Component, ElementRef, OnInit, inject, signal, viewChild } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { Subscription } from 'rxjs';
 import { Auth } from '../../../core/auth/auth';
-import { ProductService } from '../products/product.service';
-import { Page, ProductFilters, Producto, SortDir, SortField } from '../products/product.models';
+import { ProductService } from '../product.service';
+import { Page, ProductFilters, Producto, SortDir, SortField } from '../product.models';
 
 @Component({
   selector: 'app-product-list',
@@ -38,14 +38,22 @@ export class ProductList implements OnInit {
   protected data = signal<Page<Producto> | null>(null);
   protected loading = signal(false);
   protected error = signal<string | null>(null);
+  protected notice = signal<string | null>(null);
   protected sort = signal<SortField | null>(null);
   protected dir = signal<SortDir>('asc');
+
+  // Desactivación (solo ADMIN)
+  private dialog = viewChild<ElementRef<HTMLDialogElement>>('confirmDialog');
+  protected pending = signal<Producto | null>(null);
+  protected deactivating = signal(false);
+  protected dialogError = signal<string | null>(null);
 
   ngOnInit(): void {
     this.load();
   }
 
   protected search(): void {
+    this.notice.set(null);
     this.applied = this.form.getRawValue();
     this.pageIndex = 0;
     this.load();
@@ -89,6 +97,47 @@ export class ProductList implements OnInit {
     this.router.navigate(['/login']);
   }
 
+  protected askDeactivate(p: Producto): void {
+    this.pending.set(p);
+    this.dialogError.set(null);
+    this.dialog()?.nativeElement.showModal();
+  }
+
+  protected cancelDeactivate(): void {
+    this.dialog()?.nativeElement.close();
+  }
+
+  protected confirmDeactivate(): void {
+    const p = this.pending();
+    if (!p) return;
+
+    this.deactivating.set(true);
+    this.dialogError.set(null);
+
+    this.service.deactivate(p.id).subscribe({
+      next: () => {
+        this.deactivating.set(false);
+        this.dialog()?.nativeElement.close();
+        this.notice.set(`Producto «${p.nombre}» desactivado.`);
+        this.load();
+      },
+      error: (err: HttpErrorResponse) => {
+        this.deactivating.set(false);
+        if (err.status === 401) {
+          this.dialog()?.nativeElement.close(); // el interceptor lleva al login
+          return;
+        }
+        this.dialogError.set(
+          err.status === 404
+            ? 'El producto ya no existe.'
+            : err.status === 403
+              ? 'No tienes permiso para desactivar productos.'
+              : 'No se pudo desactivar el producto.',
+        );
+      },
+    });
+  }
+
   private load(): void {
     const v = this.applied;
     const filters: ProductFilters = {
@@ -109,6 +158,12 @@ export class ProductList implements OnInit {
 
     this.request = this.service.list(filters).subscribe({
       next: (page) => {
+        // Si la página quedó vacía (por ejemplo, tras desactivar el último de la última página), retrocede
+        if (page.content.length === 0 && this.pageIndex > 0) {
+          this.pageIndex = Math.max(page.page.totalPages - 1, 0);
+          this.load();
+          return;
+        }
         this.data.set(page);
         this.loading.set(false);
       },

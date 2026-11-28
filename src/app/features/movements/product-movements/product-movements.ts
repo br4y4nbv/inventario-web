@@ -4,8 +4,8 @@ import { Component, OnInit, inject, signal, viewChild } from '@angular/core';
 import { MovementHistory } from '../movement-history/movement-history';
 import { FormBuilder, ReactiveFormsModule, ValidatorFn, Validators } from '@angular/forms';
 import { ActivatedRoute, RouterLink } from '@angular/router';
-import { Producto } from '../../products/products/product.models';
-import { ProductService } from '../../products/products/product.service';
+import { Producto } from '../../products/product.models';
+import { ProductService } from '../../products/product.service';
 import { ProblemDetail, TipoMovimiento } from '../movement.models';
 import { MovementService } from '../movement.service';
 

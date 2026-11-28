@@ -2,8 +2,8 @@
   <h1>Productos</h1>
   <div class="session">
     <span>{{ auth.email() }} · {{ auth.role() }}</span>
-    @if (auth.hasRole('ADMIN')) {
-      <a routerLink="/admin">Panel admin</a>
+      @if (auth.hasRole('ADMIN')) {
+      <a routerLink="/admin/productos/nuevo">+ Nuevo producto</a>
     }
     <button type="button" (click)="logout()">Cerrar sesión</button>
   </div>
@@ -51,6 +51,9 @@
 @if (error()) {
   <p class="error">{{ error() }}</p>
 }
+@if (notice()) {
+  <p class="ok" role="status">{{ notice() }}</p>
+}
 
 @if (data(); as d) {
   <div class="table-wrap">
@@ -86,7 +89,17 @@
               }
             </td>
             <td>{{ p.activo ? 'Activo' : 'Desactivado' }}</td>
-            <td><a [routerLink]="['/productos', p.id, 'movimientos']">Movimientos</a></td>
+            <td>
+              <div class="row-actions">
+                <a [routerLink]="['/productos', p.id, 'movimientos']">Movimientos</a>
+                @if (auth.hasRole('ADMIN')) {
+                  <a [routerLink]="['/admin/productos', p.id, 'editar']">Editar</a>
+                  @if (p.activo) {
+                    <button type="button" class="link danger" (click)="askDeactivate(p)">Desactivar</button>
+                  }
+                }
+              </div>
+            </td>
           </tr>
         } @empty {
           <tr>
@@ -116,3 +129,22 @@
 } @else if (loading()) {
   <p>Cargando productos...</p>
 }
+<dialog #confirmDialog class="confirm" (close)="pending.set(null)">
+  @if (pending(); as p) {
+    <h2>¿Desactivar producto?</h2>
+    <p><strong>{{ p.sku }}</strong> · {{ p.nombre }}</p>
+    <p>
+      Dejará de aparecer entre los productos activos y no admitirá nuevos movimientos.
+      El historial se conserva. Desde esta aplicación no podrás reactivarlo.
+    </p>
+    @if (dialogError()) {
+      <p class="error" role="alert">{{ dialogError() }}</p>
+    }
+    <div class="dialog-actions">
+      <button type="button" (click)="cancelDeactivate()" [disabled]="deactivating()">Cancelar</button>
+      <button type="button" class="danger-solid" (click)="confirmDeactivate()" [disabled]="deactivating()">
+        {{ deactivating() ? 'Desactivando...' : 'Desactivar' }}
+      </button>
+    </div>
+  }
+</dialog>

@@ -1,7 +1,7 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
-import { Page } from '../products/products/product.models';
+import { Page } from '../products/product.models';
 import { MovementFilters, Movimiento, MovimientoRequest } from './movement.models';
 
 @Injectable({ providedIn: 'root' })
