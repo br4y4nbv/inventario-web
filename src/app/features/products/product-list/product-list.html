@@ -92,11 +92,9 @@
             <td>
               <div class="row-actions">
                 <a [routerLink]="['/productos', p.id, 'movimientos']">Movimientos</a>
-                @if (auth.hasRole('ADMIN')) {
+                @if (auth.hasRole('ADMIN') && p.activo) {
                   <a [routerLink]="['/admin/productos', p.id, 'editar']">Editar</a>
-                  @if (p.activo) {
-                    <button type="button" class="link danger" (click)="askDeactivate(p)">Desactivar</button>
-                  }
+                  <button type="button" class="link danger" (click)="askDeactivate(p)">Desactivar</button>
                 }
               </div>
             </td>

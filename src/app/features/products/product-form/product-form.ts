@@ -35,8 +35,8 @@ export class ProductForm implements OnInit {
   protected readonly isEdit = this.editId !== null;
 
   protected form = this.fb.group({
-    sku: this.fb.nonNullable.control('', [Validators.required, notBlank]),
-    nombre: this.fb.nonNullable.control('', [Validators.required, notBlank]),
+    sku: this.fb.nonNullable.control('', [Validators.required, notBlank, Validators.maxLength(50)]),
+    nombre: this.fb.nonNullable.control('', [Validators.required, notBlank, Validators.maxLength(150)]),
     precio: this.fb.control<number | null>(null, [Validators.required, Validators.min(0)]),
     stockMinimo: this.fb.control<number | null>(null, [
       Validators.required,
@@ -63,6 +63,10 @@ export class ProductForm implements OnInit {
     this.form.controls.sku.disable(); // el SKU no se puede editar
     this.service.get(id).subscribe({
       next: (p) => {
+        if (!p.activo) {
+          this.loadError.set('Este producto está desactivado y no se puede editar.');
+          return;
+        }
         this.form.patchValue({
           sku: p.sku,
           nombre: p.nombre,
@@ -116,6 +120,7 @@ export class ProductForm implements OnInit {
     if (!c.touched) return null;
     if (c.hasError('required')) return 'Este campo es obligatorio.';
     if (c.hasError('min')) return 'No puede ser negativo.';
+    if (c.hasError('maxlength')) return `Máximo ${c.getError('maxlength').requiredLength} caracteres.`;
     if (c.hasError('entero')) return 'Debe ser un número entero.';
     return null;
   }
