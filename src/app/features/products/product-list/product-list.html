@@ -5,6 +5,7 @@
       @if (auth.hasRole('ADMIN')) {
       <a routerLink="/admin/productos/nuevo">+ Nuevo producto</a>
     }
+    <a routerLink="/dashboard">Dashboard</a>
     <button type="button" (click)="logout()">Cerrar sesión</button>
   </div>
 </header>

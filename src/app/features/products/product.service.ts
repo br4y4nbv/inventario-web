@@ -37,4 +37,9 @@ export class ProductService {
   deactivate(id: number): Observable<void> {
     return this.http.delete<void>(`/api/productos/${id}`);
   }
+
+  lowStock(page = 0, size = 5): Observable<Page<Producto>> {
+    const params = new HttpParams().set('page', page).set('size', size);
+    return this.http.get<Page<Producto>>('/api/productos/stock-bajo', { params });
+  }
 }

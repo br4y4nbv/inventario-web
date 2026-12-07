@@ -1,0 +1,147 @@
+<header class="top">
+  <h1>Dashboard</h1>
+  <div class="session">
+    <span>{{ auth.email() }} · {{ auth.role() }}</span>
+    <a routerLink="/productos">Productos</a>
+    <button type="button" (click)="logout()">Cerrar sesión</button>
+  </div>
+</header>
+
+@if (hasError()) {
+  <p class="error" role="alert">
+    Algunos datos no se pudieron cargar.
+    <button type="button" (click)="reload()">Reintentar</button>
+  </p>
+}
+
+<section class="cards" aria-label="Resumen">
+  <article class="card">
+    <h2>Productos activos</h2>
+    @if (activos.error()) {
+      <p class="value muted">—</p>
+    } @else if (activos.data() !== null) {
+      <p class="value">{{ activos.data() }}</p>
+    } @else {
+      <p class="value muted">…</p>
+    }
+  </article>
+
+  <article class="card" [class.alert]="(stockBajo.data()?.page?.totalElements ?? 0) > 0">
+    <h2>Con stock bajo</h2>
+    @if (stockBajo.error()) {
+      <p class="value muted">—</p>
+    } @else if (stockBajo.data(); as s) {
+      <p class="value">{{ s.page.totalElements }}</p>
+    } @else {
+      <p class="value muted">…</p>
+    }
+  </article>
+
+  <article class="card">
+    <h2>Desactivados</h2>
+    @if (desactivados.error()) {
+      <p class="value muted">—</p>
+    } @else if (desactivados.data() !== null) {
+      <p class="value">{{ desactivados.data() }}</p>
+    } @else {
+      <p class="value muted">…</p>
+    }
+  </article>
+</section>
+
+<div class="grid">
+  <section>
+    <h2>Productos con stock bajo</h2>
+    @if (stockBajo.error()) {
+      <p class="muted">No se pudo cargar.</p>
+    } @else if (stockBajo.data(); as s) {
+      @if (s.content.length) {
+        <ul class="low">
+          @for (p of s.content; track p.id) {
+            <li>
+              <a [routerLink]="['/productos', p.id, 'movimientos']">{{ p.sku }} · {{ p.nombre }}</a>
+              <span class="badge">{{ p.stock }} / mín. {{ p.stockMinimo }}</span>
+            </li>
+          }
+        </ul>
+        @if (s.page.totalElements > s.content.length) {
+          <p class="muted">
+            y {{ s.page.totalElements - s.content.length }} más.
+            <a routerLink="/productos">Ver el listado</a>
+          </p>
+        }
+      } @else {
+        <p class="ok">Ningún producto con stock bajo.</p>
+      }
+    } @else {
+      <p class="muted">Cargando…</p>
+    }
+  </section>
+
+  <section>
+    <h2>Stock actual</h2>
+    <p class="muted hint">Los 8 productos activos con más unidades. La marca vertical indica el stock mínimo.</p>
+    @if (topStock.error()) {
+      <p class="muted">No se pudo cargar.</p>
+    } @else if (topStock.data(); as items) {
+      @if (items.length) {
+        <ul class="bars">
+          @for (p of items; track p.id) {
+            <li>
+              <span class="label">{{ p.sku }}</span>
+              <div class="track">
+                <div class="bar" [class.low]="p.stockBajo" [style.width.%]="barWidth(p.stock)"></div>
+                <div class="min" [style.left.%]="barWidth(p.stockMinimo)"></div>
+              </div>
+              <span class="val">{{ p.stock }}</span>
+            </li>
+          }
+        </ul>
+      } @else {
+        <p class="muted">No hay productos activos.</p>
+      }
+    } @else {
+      <p class="muted">Cargando…</p>
+    }
+  </section>
+</div>
+
+<section>
+  <h2>Últimos movimientos</h2>
+  @if (recientes.error()) {
+    <p class="muted">No se pudo cargar.</p>
+  } @else if (recientes.data(); as items) {
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Fecha</th>
+            <th>Producto</th>
+            <th>Tipo</th>
+            <th class="num">Cantidad</th>
+            <th>Registrado por</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (m of items; track m.id) {
+            <tr>
+              <td>{{ m.fecha | date: 'dd/MM/yyyy HH:mm' }}</td>
+              <td><a [routerLink]="['/productos', m.productoId, 'movimientos']">{{ m.sku }}</a></td>
+              <td>{{ m.tipo }}</td>
+              <td class="num" [class.pos]="delta(m) > 0" [class.neg]="delta(m) < 0">
+                {{ delta(m) > 0 ? '+' : '' }}{{ delta(m) }}
+              </td>
+              <td>{{ m.registradoPor }}</td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="5" class="empty">Todavía no hay movimientos.</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  } @else {
+    <p class="muted">Cargando…</p>
+  }
+</section>

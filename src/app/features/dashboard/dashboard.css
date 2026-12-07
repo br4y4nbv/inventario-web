@@ -1,0 +1,32 @@
+:host { display: block; max-width: 960px; margin: 0 auto; padding: 1rem; font-family: sans-serif; }
+.top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; }
+.session { display: flex; align-items: center; gap: 0.75rem; }
+h2 { font-size: 1.05rem; margin: 0 0 0.5rem; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; margin: 1rem 0; }
+.card { border: 1px solid #ddd; border-radius: 8px; padding: 1rem; }
+.card.alert { border-color: #b00020; background: #fdf3f4; }
+.card h2 { font-size: 0.9rem; color: #555; }
+.value { font-size: 2rem; font-weight: 700; margin: 0; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; margin-bottom: 1.5rem; }
+.muted { color: #666; }
+.hint { font-size: 0.85rem; margin-top: 0; }
+.error { color: #b00020; }
+.ok { color: #1b7f3b; }
+.badge { background: #fde7e9; color: #b00020; border-radius: 4px; padding: 0.1rem 0.4rem; font-size: 0.8rem; }
+.low { list-style: none; margin: 0; padding: 0; }
+.low li { display: flex; justify-content: space-between; gap: 0.5rem; padding: 0.4rem 0; border-bottom: 1px solid #eee; }
+.bars { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.45rem; }
+.bars li { display: grid; grid-template-columns: 5.5rem 1fr 3rem; align-items: center; gap: 0.5rem; }
+.label { font-size: 0.85rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.track { position: relative; height: 1rem; background: #f0f0f0; border-radius: 4px; }
+.bar { height: 100%; background: #2f6fd6; border-radius: 4px; }
+.bar.low { background: #b00020; }
+.min { position: absolute; top: -2px; bottom: -2px; width: 2px; background: #222; }
+.val { text-align: right; font-variant-numeric: tabular-nums; }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 0.5rem 0.75rem; border-bottom: 1px solid #ddd; text-align: left; }
+.num { text-align: right; }
+.pos { color: #1b7f3b; }
+.neg { color: #b00020; }
+.empty { text-align: center; color: #666; }

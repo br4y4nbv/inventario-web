@@ -37,7 +37,7 @@ export class Login {
         this.loading.set(false);
         const returnUrl = this.route.snapshot.queryParamMap.get('returnUrl');
         const safe = returnUrl?.startsWith('/') && !returnUrl.startsWith('//');
-        this.router.navigateByUrl(safe ? returnUrl! : '/productos');
+        this.router.navigateByUrl(safe ? returnUrl! : '/dashboard');
       },
     });
   }

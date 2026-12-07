@@ -29,5 +29,5 @@ export const roleGuard =
 export const guestGuard: CanActivateFn = () => {
   const auth = inject(Auth);
   const router = inject(Router);
-  return auth.isLoggedIn() ? router.createUrlTree(['/productos']) : true;
+  return auth.isLoggedIn() ? router.createUrlTree(['/dashboard']) : true;
 };
