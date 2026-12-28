@@ -5,10 +5,12 @@ import { Forbidden } from './features/errors/forbidden/forbidden';
 import { ProductForm } from './features/products/product-form/product-form';
 import { ProductMovements } from './features/movements/product-movements/product-movements';
 import { Dashboard } from './features/dashboard/dashboard';
+import { Register } from './features/auth/register/register';
 import { ProductList } from './features/products/product-list/product-list';
 
 export const routes: Routes = [
   { path: 'login', component: Login, canActivate: [guestGuard] },
+  { path: 'registro', component: Register, canActivate: [guestGuard] },
   { path: 'productos', component: ProductList, canActivate: [authGuard] },
   { path: 'productos/:id/movimientos', component: ProductMovements, canActivate: [authGuard] },
   { path: 'forbidden', component: Forbidden },

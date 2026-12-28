@@ -1,6 +1,5 @@
 :host { display: block; max-width: 960px; margin: 0 auto; padding: 1rem; font-family: sans-serif; }
-.top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; }
-.session { display: flex; align-items: center; gap: 0.75rem; }
+.page-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; }
 .filters { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: flex-end; margin: 1rem 0; }
 .filters label { display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.85rem; }
 .filters input, .filters select { padding: 0.4rem; }

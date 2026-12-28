@@ -9,17 +9,18 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
   const router = inject(Router);
 
   const isApi = req.url.startsWith('/api');
-  const isLogin = req.url.startsWith('/api/auth/login');
+  const isPublic =
+    req.url.startsWith('/api/auth/login') || req.url.startsWith('/api/auth/registro');
 
   const token = auth.token;
   const authReq =
-    isApi && !isLogin && token
+    isApi && !isPublic && token
       ? req.clone({ setHeaders: { Authorization: `Bearer ${token}` } })
       : req;
 
   return next(authReq).pipe(
     catchError((err: HttpErrorResponse) => {
-      if (err.status === 401 && isApi && !isLogin) {
+      if (err.status === 401 && isApi && !isPublic) {
         auth.logout();
         router.navigate(['/login']);
       }

@@ -16,3 +16,16 @@ export interface JwtPayload {
   rol: Role;
   exp: number; // segundos desde epoch
 }
+
+export interface RegistroRequest {
+  nombre: string;
+  email: string;
+  password: string;
+}
+
+export interface UsuarioResponse {
+  id: number;
+  nombre: string;
+  email: string;
+  rol: Role;
+}

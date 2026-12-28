@@ -8,6 +8,7 @@ import { MovementService } from '../movements/movement.service';
 import { Page, Producto } from '../products/product.models';
 import { ProductService } from '../products/product.service';
 import { Loadable } from '../../shared/loadable';
+import { stockDelta } from '../movements/movement.utils';
 
 @Component({
   selector: 'app-dashboard',
@@ -71,10 +72,7 @@ export class Dashboard implements OnInit {
     return (units / this.maxScale()) * 100;
   }
 
-  /** Efecto real sobre el stock: la SALIDA viaja en positivo pero resta. */
-  protected delta(m: Movimiento): number {
-    return m.tipo === 'SALIDA' ? -Math.abs(m.cantidad) : m.cantidad;
-  }
+  protected readonly delta = stockDelta;
 
   protected logout(): void {
     this.auth.logout();

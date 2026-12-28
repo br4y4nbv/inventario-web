@@ -1,11 +1,4 @@
-<header class="top">
-  <h1>Dashboard</h1>
-  <div class="session">
-    <span>{{ auth.email() }} · {{ auth.role() }}</span>
-    <a routerLink="/productos">Productos</a>
-    <button type="button" (click)="logout()">Cerrar sesión</button>
-  </div>
-</header>
+<h1>Dashboard</h1>
 
 @if (hasError()) {
   <p class="error" role="alert">

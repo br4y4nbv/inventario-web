@@ -1,0 +1,13 @@
+<header class="bar">
+  <a routerLink="/dashboard" class="brand">Inventario</a>
+
+  <nav aria-label="Principal">
+    <a routerLink="/dashboard" routerLinkActive="active" ariaCurrentWhenActive="page">Dashboard</a>
+    <a routerLink="/productos" routerLinkActive="active" ariaCurrentWhenActive="page">Productos</a>
+  </nav>
+
+  <div class="session">
+    <span>{{ auth.email() }} <small>{{ auth.role() }}</small></span>
+    <button type="button" (click)="logout()">Cerrar sesión</button>
+  </div>
+</header>

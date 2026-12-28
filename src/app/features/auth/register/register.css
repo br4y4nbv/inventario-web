@@ -1,0 +1,9 @@
+.auth { max-width: 360px; margin: 4rem auto; font-family: sans-serif; }
+form { display: flex; flex-direction: column; gap: 0.6rem; }
+label { display: flex; flex-direction: column; gap: 0.25rem; }
+input { padding: 0.5rem; }
+button { padding: 0.6rem; cursor: pointer; }
+.hint { color: #666; }
+.error { color: #b00020; }
+ul.error { margin: 0; padding-left: 1.2rem; }
+.alt { margin-top: 1rem; }

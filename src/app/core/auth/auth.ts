@@ -1,8 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, computed, inject, signal } from '@angular/core';
 import { tap } from 'rxjs';
-import { JwtPayload, LoginRequest, LoginResponse, Role } from './auth.models';
-
+import { JwtPayload, LoginRequest, LoginResponse, RegistroRequest, Role, UsuarioResponse } from './auth.models';
 const TOKEN_KEY = 'inventario.token';
 const EXPIRES_KEY = 'inventario.expiresAt';
 
@@ -33,6 +32,10 @@ export class Auth {
     return this.http
       .post<LoginResponse>('/api/auth/login', credentials)
       .pipe(tap((res) => this.saveSession(res)));
+  }
+
+  register(data: RegistroRequest) {
+    return this.http.post<UsuarioResponse>('/api/auth/registro', data);
   }
 
   logout(): void {

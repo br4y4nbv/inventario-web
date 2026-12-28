@@ -1,12 +1,14 @@
-import { Component, signal, inject, OnInit } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { Auth } from './core/auth/auth';
+import { AppHeader } from './shared/app-header/app-header';
 
 @Component({
-  imports: [RouterOutlet],
   selector: 'app-root',
-  styleUrl: './app.css',
+  imports: [RouterOutlet, AppHeader],
   templateUrl: './app.html',
+  styleUrl: './app.css',
 })
 export class App {
-  protected readonly title = signal('inventario-web');
+  protected readonly auth = inject(Auth);
 }

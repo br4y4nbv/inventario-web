@@ -1,14 +1,9 @@
-<header class="top">
+<div class="page-head">
   <h1>Productos</h1>
-  <div class="session">
-    <span>{{ auth.email() }} · {{ auth.role() }}</span>
-      @if (auth.hasRole('ADMIN')) {
-      <a routerLink="/admin/productos/nuevo">+ Nuevo producto</a>
-    }
-    <a routerLink="/dashboard">Dashboard</a>
-    <button type="button" (click)="logout()">Cerrar sesión</button>
-  </div>
-</header>
+  @if (auth.hasRole('ADMIN')) {
+    <a routerLink="/admin/productos/nuevo">+ Nuevo producto</a>
+  }
+</div>
 
 <form class="filters" [formGroup]="form" (ngSubmit)="search()">
   <label>

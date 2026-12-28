@@ -6,6 +6,7 @@ import { Subscription } from 'rxjs';
 import { Page, SortDir } from '../../products/product.models';
 import { MovementFilters, MovementSortField, Movimiento, ProblemDetail, TipoMovimiento } from '../movement.models';
 import { MovementService } from '../movement.service';
+import { stockDelta } from '../movement.utils';
 
 @Component({
   selector: 'app-movement-history',
@@ -88,10 +89,7 @@ export class MovementHistory implements OnInit {
     return this.dir() === 'asc' ? 'ascending' : 'descending';
   }
 
-  /** Efecto real sobre el stock: la SALIDA viaja en positivo pero resta. */
-  protected delta(m: Movimiento): number {
-    return m.tipo === 'SALIDA' ? -Math.abs(m.cantidad) : m.cantidad;
-  }
+  protected readonly delta = stockDelta;
 
   private load(): void {
     const v = this.applied;
