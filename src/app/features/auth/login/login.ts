@@ -12,9 +12,9 @@ import { Auth } from '../../../core/auth/auth';
 })
 export class Login {
   private fb = inject(FormBuilder);
+  private auth = inject(Auth);
   private router = inject(Router);
   private route = inject(ActivatedRoute);
-  protected readonly auth = inject(Auth);
 
   protected form = this.fb.nonNullable.group({
     email: ['', [Validators.required, Validators.email]],
@@ -38,6 +38,14 @@ export class Login {
         const returnUrl = this.route.snapshot.queryParamMap.get('returnUrl');
         const safe = returnUrl?.startsWith('/') && !returnUrl.startsWith('//');
         this.router.navigateByUrl(safe ? returnUrl! : '/dashboard');
+      },
+      error: (err: HttpErrorResponse) => {
+        this.loading.set(false);
+        this.error.set(
+          err.status === 401
+            ? 'Correo o contraseña incorrectos.'
+            : 'No se pudo conectar con el servidor.',
+        );
       },
     });
   }
